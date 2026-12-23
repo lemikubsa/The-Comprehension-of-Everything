@@ -963,23 +963,28 @@ function ReaderModal({ article, onClose, onAsk }) {
         </header>
 
         
-<div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 border-y border-theme py-4 font-sans text-xs">
-  <span className="col-span-2 sm:col-span-auto text-theme-secondary uppercase tracking-wider sm:mr-2">
-    Essay version
+
+
+<div className="flex flex-nowrap items-center gap-2 border-y border-theme py-4 font-sans text-[10px] sm:text-xs">
+  <span className="shrink-0 text-theme-secondary uppercase tracking-wider mr-1">
+    Essay Version
   </span>
+
   <button
     onClick={() => setVersion("digital")}
-    className={`w-full sm:w-auto text-center px-3.5 py-2 ${btn} transition ${version === "digital" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
+    className={`shrink-0 px-2.5 py-2 ${btn} transition ${version === "digital" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
   >
     Digital
   </button>
+
   <button
     onClick={() => setVersion("handwritten")}
-    className={`w-full sm:w-auto text-center px-3.5 py-2 ${btn} transition ${version === "handwritten" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
+    className={`shrink-0 px-2.5 py-2 ${btn} transition ${version === "handwritten" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
   >
     Handwritten manuscript
   </button>
 </div>
+
 
 
         {version === "digital" ? (
