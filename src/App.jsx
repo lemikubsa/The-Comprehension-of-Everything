@@ -321,7 +321,7 @@ function Header({ page, navigate, theme, setTheme }) {
     <span className="block font-display text-[13px] leading-tight sm:text-lg md:text-xl font-bold tracking-wide sm:tracking-wider text-theme-primary group-hover:text-theme-gold-bright transition-colors">
       THE COMPREHENSION OF EVERYTHING
     </span>
-    <span className="block mt-0.5 font-sans text-[8px] leading-snug sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.22em] text-theme-gold font-medium">
+    <span className="block mt-0.5 font-sans text-[8px] leading-snug sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.22em] text-theme-gold font-medium max-w-[190px] sm:max-w-none whitespace-normal sm:whitespace-nowrap" >
       Inquiry Across Knowledge &amp; Computation
     </span>
   </div>
@@ -907,75 +907,126 @@ const handleSubmit = async (e) => {
 }
 
 /* ==========================================================================
-   ESSAY READER MODAL
+   ESSAY READER
    ========================================================================== */
 function ReaderModal({ article, onClose, onAsk }) {
   const [fontPx, setFontPx] = useState(18);
   const [isSerif, setIsSerif] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const modalRef = useRef(null);
+  const [version, setVersion] = useState("digital");
 
-  // Lock page scroll while open; reset scroll when the article changes
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    if (modalRef.current) modalRef.current.scrollTop = 0;
-    setProgress(0);
-    return () => { document.body.style.overflow = ""; };
+  const headings = useMemo(() => {
+    const matches = [...article.body.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)];
+    return matches.map((match, index) => ({
+      id: `essay-section-${index + 1}`,
+      title: match[1].replace(/<[^>]*>/g, "").trim(),
+    }));
   }, [article]);
 
-  const onScroll = (e) => {
-    const el = e.currentTarget;
-    const max = el.scrollHeight - el.clientHeight;
-    setProgress(max > 0 ? (el.scrollTop / max) * 100 : 0);
-  };
+  const articleBody = useMemo(() => {
+    let index = 0;
+    return article.body.replace(/<h2([^>]*)>/gi, (tag, attributes) => {
+      index += 1;
+      return `<h2${attributes} id="essay-section-${index}" class="scroll-mt-28">`;
+    });
+  }, [article]);
 
   const btn = "rounded-lg athenaeum-elevated";
 
+  const handwrittenPages = article.handwrittenPages || [];
+
   return (
-    <div ref={modalRef} onScroll={onScroll} className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xl overflow-y-auto">
-      <div className="fixed top-0 left-0 w-full h-1 bg-obsidian-900 z-50">
-        <div className="h-full bg-gold-400 transition-all duration-100" style={{ width: `${progress}%` }} />
-      </div>
-
-      <div className="max-w-3xl mx-auto my-6 sm:my-10 px-4">
-        <div className="athenaeum-glass rounded-2xl p-6 sm:p-12 shadow-2xl space-y-8">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-theme pb-4 font-sans text-xs">
-            <button onClick={onClose} className={`px-3.5 py-2 ${btn} hover:border-gold-400 text-theme-primary flex items-center gap-2 transition`}>
-              <span>←</span> Back to Articles
-            </button>
-            <div className="flex items-center gap-2">
-              <button onClick={() => setFontPx((p) => Math.max(15, p - 1))} className={`px-2.5 py-1.5 ${btn} text-theme-secondary hover:text-theme-primary`} title="Decrease Font Size">A-</button>
-              <button onClick={() => setFontPx((p) => Math.min(24, p + 1))} className={`px-2.5 py-1.5 ${btn} text-theme-secondary hover:text-theme-primary`} title="Increase Font Size">A+</button>
-              <button onClick={() => setIsSerif((s) => !s)} className={`px-3 py-1.5 ${btn} text-theme-gold-bright font-medium`}>
-                {isSerif ? "Serif" : "Sans"}
-              </button>
-            </div>
-          </div>
-
-          <header className="space-y-4">
-            <div className="flex items-center gap-3 font-sans text-xs">
-              <span className="uppercase tracking-widest font-semibold text-theme-gold-bright">{article.domain}</span>
-              <span className="text-theme-secondary">•</span>
-              <span className="text-theme-secondary">{article.readTime}</span>
-              <span className="text-theme-secondary">•</span>
-              <span className="text-theme-secondary">{article.date}</span>
-            </div>
-            <h1 className="font-display text-2xl sm:text-4xl font-bold text-theme-primary leading-tight">{article.title}</h1>
-            <p className="text-base italic text-theme-secondary">{article.summary}</p>
-          </header>
-
-          <article
-            className={`essay-prose ${isSerif ? "font-serif" : "font-sans"} text-theme-primary pt-4 border-t border-theme`}
-            style={{ fontSize: `${fontPx}px` }}
-            dangerouslySetInnerHTML={{ __html: article.body }}
-          />
-
-          <div className="pt-8 border-t border-theme flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs">
-            <span className="text-theme-secondary">Have a thought or question about this essay?</span>
-            <button onClick={onAsk} className={`px-4 py-2.5 ${btn} hover:border-gold-400 text-theme-gold-bright font-medium transition`}>
-              Ask a Question via Contact →
+    <div className="max-w-5xl mx-auto space-y-6">
+      <div className="athenaeum-glass rounded-2xl p-6 sm:p-12 shadow-2xl space-y-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-theme pb-4 font-sans text-xs">
+          <button onClick={onClose} className={`px-3.5 py-2 ${btn} hover:border-gold-400 text-theme-primary flex items-center gap-2 transition`}>
+            <span>←</span> Back to Articles
+          </button>
+          <div className="flex items-center gap-2">
+            <button onClick={() => setFontPx((p) => Math.max(15, p - 1))} className={`px-2.5 py-1.5 ${btn} text-theme-secondary hover:text-theme-primary`} title="Decrease Font Size">A-</button>
+            <button onClick={() => setFontPx((p) => Math.min(24, p + 1))} className={`px-2.5 py-1.5 ${btn} text-theme-secondary hover:text-theme-primary`} title="Increase Font Size">A+</button>
+            <button onClick={() => setIsSerif((s) => !s)} className={`px-3 py-1.5 ${btn} text-theme-gold-bright font-medium`}>
+              {isSerif ? "Serif" : "Sans"}
             </button>
           </div>
+        </div>
+
+        <header className="space-y-4">
+          <div className="flex items-center gap-3 font-sans text-xs">
+            <span className="uppercase tracking-widest font-semibold text-theme-gold-bright">{article.domain}</span>
+            <span className="text-theme-secondary">•</span>
+            <span className="text-theme-secondary">{article.readTime}</span>
+            <span className="text-theme-secondary">•</span>
+            <span className="text-theme-secondary">{article.date}</span>
+          </div>
+          <h1 className="font-display text-2xl sm:text-4xl font-bold text-theme-primary leading-tight">{article.title}</h1>
+          <p className="text-base italic text-theme-secondary">{article.summary}</p>
+        </header>
+
+        <div className="flex flex-wrap items-center gap-2 border-y border-theme py-4 font-sans text-xs">
+          <span className="text-theme-secondary uppercase tracking-wider mr-2">Essay version</span>
+          <button
+            onClick={() => setVersion("digital")}
+            className={`px-3.5 py-2 ${btn} transition ${version === "digital" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
+          >
+            Digital
+          </button>
+          <button
+            onClick={() => setVersion("handwritten")}
+            className={`px-3.5 py-2 ${btn} transition ${version === "handwritten" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
+          >
+            Handwritten manuscript
+          </button>
+        </div>
+
+        {version === "digital" ? (
+          <>
+            {headings.length > 0 && (
+              <nav aria-label="Table of contents" className="rounded-xl athenaeum-elevated p-5 space-y-3">
+                <h2 className="font-display text-lg font-bold text-theme-primary">Table of Contents</h2>
+                <ol className="list-decimal list-inside space-y-2 font-sans text-sm text-theme-secondary">
+                  {headings.map((heading) => (
+                    <li key={heading.id}>
+                      <a
+                        href={`#${heading.id}`}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          document.getElementById(heading.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }}
+                        className="hover:text-theme-gold-bright transition"
+                      >
+                        {heading.title}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            )}
+            <article
+              className={`essay-prose ${isSerif ? "font-serif" : "font-sans"} text-theme-primary pt-4 border-t border-theme`}
+              style={{ fontSize: `${fontPx}px` }}
+              dangerouslySetInnerHTML={{ __html: articleBody }}
+            />
+          </>
+        ) : handwrittenPages.length > 0 ? (
+          <div className="space-y-6">
+            {handwrittenPages.map((page, index) => (
+              <figure key={`${page}-${index}`} className="space-y-2">
+                <img src={page} alt={`${article.title} — handwritten manuscript page ${index + 1}`} className="w-full h-auto rounded-xl border border-theme" />
+                <figcaption className="text-center font-sans text-xs text-theme-secondary">Manuscript page {index + 1}</figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div className="athenaeum-elevated rounded-xl p-6 text-sm text-theme-secondary leading-relaxed">
+            The handwritten manuscript for this essay has not yet been provided.
+          </div>
+        )}
+
+        <div className="pt-8 border-t border-theme flex flex-col sm:flex-row items-center justify-between gap-4 font-sans text-xs">
+          <span className="text-theme-secondary">Have a thought or question about this essay?</span>
+          <button onClick={onAsk} className={`px-4 py-2.5 ${btn} hover:border-gold-400 text-theme-gold-bright font-medium transition`}>
+            Ask a Question via Contact →
+          </button>
         </div>
       </div>
     </div>
@@ -1031,14 +1082,22 @@ export default function App() {
       <main className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
         {/* key restarts the fade-in animation on every page change */}
         <section key={page} className="animate-fade-slide-in">
-          {page === "home" && <HomePage navigate={navigate} theme={theme} openReader={setOpenArticle} exploreDomain={exploreDomain} />}
-          {page === "about" && <AboutPage />}
-          {page === "articles" && <ArticlesPage domainFilter={domainFilter} setDomainFilter={setDomainFilter} openReader={setOpenArticle} />}
-          {page === "contact" && <ContactPage prefill={prefill} />}
+          {openArticle ? (
+            <ReaderModal
+              article={openArticle}
+              onClose={() => { setOpenArticle(null); navigate("articles"); }}
+              onAsk={askAboutArticle}
+            />
+          ) : (
+            <>
+              {page === "home" && <HomePage navigate={navigate} theme={theme} openReader={setOpenArticle} exploreDomain={exploreDomain} />}
+              {page === "about" && <AboutPage />}
+              {page === "articles" && <ArticlesPage domainFilter={domainFilter} setDomainFilter={setDomainFilter} openReader={setOpenArticle} />}
+              {page === "contact" && <ContactPage prefill={prefill} />}
+            </>
+          )}
         </section>
       </main>
-
-      {openArticle && <ReaderModal article={openArticle} onClose={() => setOpenArticle(null)} onAsk={askAboutArticle} />}
 
       <footer className="border-t border-theme py-8 mt-12 font-sans text-xs text-theme-secondary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
