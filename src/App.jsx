@@ -967,7 +967,7 @@ function ReaderModal({ article, onClose, onAsk }) {
 
 <div className="flex flex-nowrap items-center gap-2 border-y border-theme py-4 font-sans text-[10px] sm:text-xs">
   <span className="shrink-0 text-theme-secondary uppercase tracking-wider mr-1">
-    Essay Version
+    Essay Version:
   </span>
 
   <button
