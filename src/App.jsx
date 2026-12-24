@@ -616,7 +616,7 @@ function HomePage({ navigate, theme, openReader, exploreDomain }) {
             </h1>
 
             <p className="text-base sm:text-lg text-theme-secondary leading-relaxed">
-              Welcome. I am <strong className="text-theme-primary font-semibold">{AUTHOR_NAME}</strong>. I created <em>The Comprehension of Everything</em> as a dedicated space to share thoughtful essays across philosophy, religious studies, systems theory, science, and computation—while demonstrating clean, foundational software architecture crafted in code.
+              I am <strong className="text-theme-primary font-semibold">{AUTHOR_NAME}</strong>, an independent thinker, writer, and software developer devoted to the systematic pursuit of knowledge and wisdom. *The Comprehension of Everything* is an intellectual publication dedicated to the examination of philosophy, religious studies, systems theory, science, and computation through critical inquiry and interdisciplinary exploration.
             </p>
 
             <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-theme">
@@ -693,7 +693,7 @@ function AboutPage() {
           <span className="font-sans text-xs uppercase tracking-widest text-theme-gold font-semibold">Biography &amp; Intellectual Mission</span>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-theme-primary">{AUTHOR_NAME}</h1>
           <p className="text-base text-theme-secondary leading-relaxed">
-            Independent thinker, writer, and student of knowledge and wisdom.
+            An independent thinker, writer, software developer, and devotee of knowledge and wisdom.
           </p>
         </div>
       </div>
@@ -701,7 +701,9 @@ function AboutPage() {
       <div className="space-y-5 text-base sm:text-lg text-theme-primary leading-relaxed">
         <h2 className="font-display text-xl font-bold text-theme-gold-bright">Short Biography</h2>
         <p>
-          My intellectual journey began with a fundamental curiosity: how can I improve myself intellectually, and the struggle I faced while trying to answer that question led me to the exploration of every aspect of knowledge and helped me in grasping most of the areas of knowledge. This place, The Comprehension of Everything serves as a place where I share beneficial insghts with my fellow human beings. Here, on this website I will be publishing Articles on every aspect of knowledge and, We are yet to reach a high level of understanding on the nature of knowledge and how it is used to interact with everything.
+          My intellectual journey originated in a fundamental question: How might I cultivate and advance my intellectual capacities? The challenges I encountered in pursuing an answer to this question propelled me towards an extensive exploration of the various domains of knowledge, enabling me to develop an increasingly comprehensive understanding of their interconnectedness.
+
+          The Comprehension of Everything serves as a platform through which I endeavour to disseminate valuable insights for the benefit of my fellow human beings. Through this website, I intend to publish articles addressing diverse domains of knowledge, their underlying principles, and their applications. Despite humanity's considerable intellectual achievements, much remains to be understood about the nature of knowledge, the principles governing its acquisition, and the ways in which it informs our understanding of and interaction with the world in its entirety.
         </p>
       </div>
     </div>
