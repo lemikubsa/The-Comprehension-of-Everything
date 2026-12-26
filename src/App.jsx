@@ -47,7 +47,7 @@ const ARTICLES_DATA = [
   {
     id: "universal-grammar-of-programming",
     title: "The Universal Grammar Beneath Programming Languages",
-    domain: "Computation",
+    domain: "Computation- Placeholder",
     date: "November 2026",
     readTime: "7 min read",
     summary: "Why understanding state, abstraction, and control flow matters far more than memorizing the syntax of any single language.",
@@ -64,7 +64,7 @@ const ARTICLES_DATA = [
   {
     id: "epistemology-of-first-principles",
     title: "First Principles and the Architecture of Clear Thinking",
-    domain: "Epistemology",
+    domain: "Epistemology- Placeholder",
     date: "November 2026",
     readTime: "6 min read",
     summary: "Deconstructing inherited assumptions down to foundational truths so we can reason independently in an era of noise.",
@@ -79,7 +79,7 @@ const ARTICLES_DATA = [
   {
     id: "systems-and-emergence",
     title: "Emergence: How Simple Rules Generate Complex Worlds",
-    domain: "Systems Theory",
+    domain: "Systems Theory- Placeholder",
     date: "November 2026",
     readTime: "8 min read",
     summary: "Exploring how local interactions among simple components give rise to intelligence, ecosystems, and resilient institutions.",
@@ -93,7 +93,7 @@ const ARTICLES_DATA = [
   {
     id: "stoic-clarity-digital-age",
     title: "The Inner Citadel in an Age of Perpetual Distraction",
-    domain: "Philosophy",
+    domain: "Philosophy- Placeholder",
     date: "November 2026",
     readTime: "5 min read",
     summary: "Applying classical Stoic discipline to protect attention, cultivate deep comprehension, and act with deliberate purpose.",
@@ -308,14 +308,6 @@ function Header({ page, navigate, theme, setTheme }) {
   onClick={() => navigate("home")}
   className="flex items-center gap-2.5 sm:gap-3.5 text-left group focus:outline-none min-w-0 flex-1"
 >
-  <div className="relative shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl athenaeum-elevated flex items-center justify-center shadow-lg group-hover:border-gold-400 transition-all">
-    <svg className="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Personal Monogram">
-      <rect x="2" y="2" width="40" height="40" rx="8" stroke="currentColor" className="text-theme-gold" strokeOpacity="0.45" strokeWidth="1.2" />
-      <path d="M22 6V38" stroke="currentColor" className="text-theme-gold" strokeOpacity="0.25" strokeWidth="1" />
-      <text x="12.5" y="27" textAnchor="middle" fill="currentColor" className="text-theme-gold-bright font-display font-bold" fontSize="14">L</text>
-      <text x="31.5" y="27" textAnchor="middle" fill="currentColor" className="text-theme-gold font-display font-semibold" fontSize="14">K</text>
-    </svg>
-  </div>
 
   <div className="min-w-0 flex-1">
     <span className="block font-display text-[13px] leading-tight sm:text-lg md:text-xl font-bold tracking-wide sm:tracking-wider text-theme-primary group-hover:text-theme-gold-bright transition-colors">
@@ -608,15 +600,14 @@ function HomePage({ navigate, theme, openReader, exploreDomain }) {
   
             </div>
 
-
-            <p className="text-base sm:text-lg text-theme-secondary leading-relaxed">
-              The Comprehension of Everything serves as a platform where insightful essays and articles spanning various fields of knowledge are published, grounded in empirical evidence, systematic observation, logical reasoning, and the examination of first principles.
-            </p>
+           <p>
+            The Comprehension of Everything serves as a platform where insightful essays and articles spanning various fields of knowledge are published, grounded in empirical evidence, systematic observation, logical reasoning, and the examination of first principles.
+           </p>
 
             <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-theme">
               <div className="flex flex-wrap items-center gap-3 font-sans text-xs">
                 <button onClick={() => navigate("articles")} className="px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-semibold uppercase tracking-wider transition shadow-lg">
-                  Explore Articles
+                  Explore Articles (Place holders- for a while)
                 </button>
                 <button onClick={() => navigate("about")} className="px-5 py-3 rounded-xl athenaeum-elevated hover:border-gold-400 text-theme-primary font-medium uppercase tracking-wider transition">
                   Read Biography
@@ -624,7 +615,6 @@ function HomePage({ navigate, theme, openReader, exploreDomain }) {
               </div>
 
               <div className="flex items-center gap-3 font-sans text-xs">
-
                 {SOCIALS.map((s) => (
                   <a
                     key={s.name}
@@ -657,7 +647,7 @@ function HomePage({ navigate, theme, openReader, exploreDomain }) {
 
       <div className="space-y-5 pt-2">
         <div className="flex items-center justify-between border-b border-theme pb-3">
-          <h2 className="font-display text-2xl font-bold text-theme-primary">Recent Writings</h2>
+          <h2 className="font-display text-2xl font-bold text-theme-primary">Place holder Articles</h2>
           <button onClick={() => navigate("articles")} className="font-sans text-xs uppercase tracking-widest text-theme-gold-bright hover:underline">
             View Full Archive →
           </button>
@@ -697,9 +687,10 @@ function AboutPage() {
         <p>
           I am Lemi Kubsa, a devotee of knowledge and wisdom. I wish to share what I hold to be beneficial with my fellow human beings; thus, I developed this platform to fulfil that wish.
 
-All the essays and articles published on this site are founded upon observation, empirical evidence, logical reasoning, and the examination of first principles. They are not founded upon adherence to any particular philosophical or religious doctrine. Nevertheless, there may be occasions when philosophical or religious beliefs are mentioned, but only when they are relevant to the inquiry and their underlying propositions are open to examination and scrutiny.
+          All the essays and articles published on this site are founded upon observation, empirical evidence, logical reasoning, and the examination of first principles. They are not founded upon adherence to any particular philosophical or religious doctrine. Nevertheless, there may be occasions when philosophical or religious beliefs are mentioned, but only when they are relevant to the inquiry and their underlying propositions are open to examination and scrutiny.
 
-I hope that he who seeks to comprehend the universe as a whole—its nature, its constituent parts, how they relate to one another, and why things happen as they do—will find here something that may aid him in his noble quest.
+          I hope that he who seeks to comprehend the universe as a whole—its nature, its constituent parts, how they relate to one another, and why things happen as they do—will find here something that may aid him in his noble quest.
+        </p>
       </div>
     </div>
   );
@@ -959,30 +950,21 @@ function ReaderModal({ article, onClose, onAsk }) {
           <p className="text-base italic text-theme-secondary">{article.summary}</p>
         </header>
 
-        
-
-
-<div className="flex flex-nowrap items-center gap-2 border-y border-theme py-4 font-sans text-[10px] sm:text-xs">
-  <span className="shrink-0 text-theme-secondary uppercase tracking-wider mr-1">
-    Essay Version:
-  </span>
-
-  <button
-    onClick={() => setVersion("digital")}
-    className={`shrink-0 px-2.5 py-2 ${btn} transition ${version === "digital" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
-  >
-    Digital
-  </button>
-
-  <button
-    onClick={() => setVersion("handwritten")}
-    className={`shrink-0 px-2.5 py-2 ${btn} transition ${version === "handwritten" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
-  >
-    Handwritten manuscript
-  </button>
-</div>
-
-
+        <div className="flex flex-wrap items-center gap-2 border-y border-theme py-4 font-sans text-xs">
+          <span className="text-theme-secondary uppercase tracking-wider mr-2">Essay version</span>
+          <button
+            onClick={() => setVersion("digital")}
+            className={`px-3.5 py-2 ${btn} transition ${version === "digital" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
+          >
+            Digital
+          </button>
+          <button
+            onClick={() => setVersion("handwritten")}
+            className={`px-3.5 py-2 ${btn} transition ${version === "handwritten" ? "text-theme-gold-bright border-gold-400" : "text-theme-secondary"}`}
+          >
+            Handwritten manuscript
+          </button>
+        </div>
 
         {version === "digital" ? (
           <>
