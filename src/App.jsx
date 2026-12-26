@@ -319,10 +319,7 @@ function Header({ page, navigate, theme, setTheme }) {
 
   <div className="min-w-0 flex-1">
     <span className="block font-display text-[13px] leading-tight sm:text-lg md:text-xl font-bold tracking-wide sm:tracking-wider text-theme-primary group-hover:text-theme-gold-bright transition-colors">
-      THE COMPREHENSION OF EVERYTHING
-    </span>
-    <span className="block mt-0.5 font-sans text-[8px] leading-snug sm:text-[10px] uppercase tracking-[0.1em] sm:tracking-[0.22em] text-theme-gold font-medium max-w-[190px] sm:max-w-none whitespace-normal sm:whitespace-nowrap" >
-      Inquiry Across Knowledge &amp; Computation
+      Unitas Cognitionis
     </span>
   </div>
 </button>
@@ -611,12 +608,9 @@ function HomePage({ navigate, theme, openReader, exploreDomain }) {
   
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-theme-primary leading-tight">
-              Consilience: The Unity of Knowledge
-            </h1>
 
             <p className="text-base sm:text-lg text-theme-secondary leading-relaxed">
-              I am <strong className="text-theme-primary font-semibold">{AUTHOR_NAME}</strong>, an independent thinker, writer, and software developer devoted to the systematic pursuit of knowledge and wisdom. *The Comprehension of Everything* is an intellectual publication dedicated to the examination of philosophy, religious studies, systems theory, science, and computation through critical inquiry and interdisciplinary exploration.
+              The Comprehension of Everything serves as a platform where insightful essays and articles spanning various fields of knowledge are published, grounded in empirical evidence, systematic observation, logical reasoning, and the examination of first principles.
             </p>
 
             <div className="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-6 border-t border-theme">
@@ -630,7 +624,7 @@ function HomePage({ navigate, theme, openReader, exploreDomain }) {
               </div>
 
               <div className="flex items-center gap-3 font-sans text-xs">
-                <span className="text-[11px] uppercase tracking-wider text-theme-secondary mr-1">Connect:</span>
+
                 {SOCIALS.map((s) => (
                   <a
                     key={s.name}
@@ -693,7 +687,7 @@ function AboutPage() {
           <span className="font-sans text-xs uppercase tracking-widest text-theme-gold font-semibold">Biography &amp; Intellectual Mission</span>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-theme-primary">{AUTHOR_NAME}</h1>
           <p className="text-base text-theme-secondary leading-relaxed">
-            An independent thinker, writer, software developer, and devotee of knowledge and wisdom.
+            A devotee of knowledge and wisdom.
           </p>
         </div>
       </div>
@@ -701,10 +695,11 @@ function AboutPage() {
       <div className="space-y-5 text-base sm:text-lg text-theme-primary leading-relaxed">
         <h2 className="font-display text-xl font-bold text-theme-gold-bright">Short Biography</h2>
         <p>
-          My intellectual journey originated in a fundamental question: How might I cultivate and advance my intellectual capacities? The challenges I encountered in pursuing an answer to this question propelled me towards an extensive exploration of the various domains of knowledge, enabling me to develop an increasingly comprehensive understanding of their interconnectedness.
+          I am Lemi Kubsa, a devotee of knowledge and wisdom. I wish to share what I hold to be beneficial with my fellow human beings; thus, I developed this platform to fulfil that wish.
 
-          The Comprehension of Everything serves as a platform through which I endeavour to disseminate valuable insights for the benefit of my fellow human beings. Through this website, I intend to publish articles addressing diverse domains of knowledge, their underlying principles, and their applications. Despite humanity's considerable intellectual achievements, much remains to be understood about the nature of knowledge, the principles governing its acquisition, and the ways in which it informs our understanding of and interaction with the world in its entirety.
-        </p>
+All the essays and articles published on this site are founded upon observation, empirical evidence, logical reasoning, and the examination of first principles. They are not founded upon adherence to any particular philosophical or religious doctrine. Nevertheless, there may be occasions when philosophical or religious beliefs are mentioned, but only when they are relevant to the inquiry and their underlying propositions are open to examination and scrutiny.
+
+I hope that he who seeks to comprehend the universe as a whole—its nature, its constituent parts, how they relate to one another, and why things happen as they do—will find here something that may aid him in his noble quest.
       </div>
     </div>
   );
